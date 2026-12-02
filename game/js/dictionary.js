@@ -96,6 +96,7 @@ const NO_REGULAR_ED = new Set((
 ).split(" "));
 
 function isVerbLike(word) {
+  if (VERB_BLOCK.has(word)) return false;
   const last = word[word.length - 1];
   if (last === "e") return true;
   if (last === "y" && !VOWELS.includes(word[word.length - 2])) return true;
@@ -124,8 +125,89 @@ const IRREGULAR_FORMS = (
   "overtaken overcame overdid overdone overdrew overdrawn overheard overlay overlain overrode " +
   "overridden oversaw overseen overshot overslept overthrew overthrown overwore overworn " +
   "overwound overwrought truly wholly simply gently humbly nobly feebly terribly possibly " +
-  "probably finally usually actually really fully daily early only moneyed honeyed eyed echoed"
+  "probably finally usually actually really fully daily early only moneyed honeyed eyed echoed " +
+  "dice indices appendices foci fungi cacti syllabi theses crises criteria phenomena data media " +
+  "curricula memoranda strata bacteria referenda aquaria stadia millennia symposia nuclei lice " +
+  "ruthless relentless reckless ruthlessly recklessly relentlessly"
 ).split(" ");
+
+// -is nouns whose plural replaces -is with -es.
+const IS_ES = new Set((
+  "diagnosis analysis parenthesis synthesis hypothesis oasis ellipsis axis basis emphasis " +
+  "prognosis synopsis metamorphosis neurosis psychosis sclerosis tuberculosis paralysis " +
+  "catalysis dialysis electrolysis hydrolysis photosynthesis"
+).split(/\s+/).filter(Boolean));
+
+// Words that never take a regular plural: adjective-only words,
+// uncountables, and bases whose plural is irregular. Comparative and
+// y-adjectives are folded in below, minus verb/noun homographs whose
+// -s form is real (closes, dries, readies...).
+const NO_PLURAL = new Set((
+  "finite infinite definite accurate adequate desperate fortunate legitimate passionate ultimate " +
+  "effective defensive protective respective sensitive successive suggestive supportive tentative " +
+  "attractive competitive comprehensive constructive decorative destructive distinctive exhaustive " +
+  "expressive extensive formative imaginative informative innovative instructive intuitive inventive " +
+  "legislative lucrative persuasive pervasive prohibitive provocative punitive qualitative quantitative " +
+  "reactive receptive reflective regenerative repetitive repressive reproductive restrictive retentive " +
+  "retributive certain usual central legal loyal actual mental global digital personal political " +
+  "technical critical logical magical typical nominal marginal eternal maternal paternal fraternal " +
+  "nocturnal diurnal autumnal vernal hibernal infernal " +
+  "information furniture equipment advice knowledge homework luggage baggage traffic weather money " +
+  "honey news series species sheep deer fish aircraft offspring evidence progress research software " +
+  "hardware merchandise jewelry machinery poetry scenery stationery cutlery crockery pottery " +
+  "child man woman foot tooth goose mouse ox louse criterion phenomenon datum stratum bacterium " +
+  "nucleus thesis crisis any among that chosen"
+).split(/\s+/).filter(Boolean));
+const PLURAL_OK_EXCEPTIONS = new Set((
+  "close free clean clear light warm cool dry wet slow low flat true brave fine short long thin " +
+  "fat cold fast safe high bright dark wide busy funny dirty tidy empty ready steady"
+).split(/\s+/).filter(Boolean));
+COMPARATIVE_OK.forEach(function (w) { if (!PLURAL_OK_EXCEPTIONS.has(w)) NO_PLURAL.add(w); });
+Y_ADJECTIVES.forEach(function (w) { if (!PLURAL_OK_EXCEPTIONS.has(w)) NO_PLURAL.add(w); });
+
+// Nouns ending in -er/-or that look verb-like but never take -ed/-ing.
+const VERB_BLOCK = new Set((
+  "danger terror horror error vapor valor rigor vigor splendor candor fervor torpor stupor " +
+  "languor pallor squalor tremor notable famine radar darling that lottery lily duty mice hid"
+).split(/\s+/).filter(Boolean));
+
+// Curated stems for -ful / -less / -ment generation.
+const FUL_OK = new Set((
+  "care hope help use wonder power cheer delight dread fear grace grate harm hate joy mercy " +
+  "pain peace play plenty rest shame skill sorrow success taste thank thought truth wake waste " +
+  "watch will wish youth zest beauty duty pity fancy bounty"
+).split(/\s+/).filter(Boolean));
+const LESS_OK = new Set((
+  "care hope help use home end fear harm life list match mercy name pain peer pity price rest " +
+  "shame sleep speech spot stain tire value voice weight wire worth art breath cease change " +
+  "color count daunt defense doubt effort emotion expression fathom fault feature form friend " +
+  "fruit god grace ground guilt hair heart heed humor joy law limit love luck meaning measure " +
+  "mind motion need noise number odor passion point power profit purpose regard remorse sense " +
+  "shape sound sun taste thank thought tooth wit word"
+).split(/\s+/).filter(Boolean));
+const MENT_OK = new Set((
+  "develop govern move agree argue arrange assess assign attach attain commit depart deploy " +
+  "employ encourage engage enhance enjoy entertain equip establish excite fulfill improve invest " +
+  "involve judge manage measure pay place punish replace require retire settle ship state treat " +
+  "bewilder better achieve acknowledge advertise advise amend announce appoint astonish base " +
+  "commence confine displace embarrass embezzle encase endorse enforce engulf enlarge enlighten " +
+  "enlist enrich entangle enthrone entice entitle entomb entrap entrust estrange banish nourish " +
+  "accomplish"
+).split(/\s+/).filter(Boolean));
+const MENT_EDROP = new Set(["judge", "argue", "acknowledge"]);
+
+function fulForm(w) {
+  if (/[^aeiou]y$/.test(w)) return w.slice(0, -1) + "iful";
+  return w + "ful";
+}
+function lessForm(w) {
+  if (/[^aeiou]y$/.test(w)) return w.slice(0, -1) + "iless";
+  return w + "less";
+}
+function mentForm(w) {
+  if (MENT_EDROP.has(w)) return w.slice(0, -1) + "ment";
+  return w + "ment";
+}
 
 function inflectedForms(word) {
   const forms = new Set([word]);
@@ -135,12 +217,15 @@ function inflectedForms(word) {
   const stemE = last === "e" ? word.slice(0, -1) : word;
   const doubled = doublesFinalConsonant(word) ? word + last : null;
 
-  // Plurals and third-person verbs.
-  if (/(s|x|z|ch|sh)$/.test(word)) forms.add(word + "es");
-  else if (endsConsonantY) forms.add(stemY + "es");
-  else forms.add(word + "s");
-  if (word.endsWith("fe")) forms.add(word.slice(0, -2) + "ves");
-  else if (word.endsWith("f")) forms.add(word.slice(0, -1) + "ves");
+  // Plurals and third-person verbs (never for NO_PLURAL words).
+  if (!NO_PLURAL.has(word)) {
+    if (IS_ES.has(word)) forms.add(word.slice(0, -2) + "es");
+    else if (/(s|x|z|ch|sh)$/.test(word)) forms.add(word + "es");
+    else if (endsConsonantY) forms.add(stemY + "es");
+    else forms.add(word + "s");
+    if (word.endsWith("fe")) forms.add(word.slice(0, -2) + "ves");
+    else if (word.endsWith("f")) forms.add(word.slice(0, -1) + "ves");
+  }
 
   // Past tense: verb-like words only, and never for irregular verbs.
   if (isVerbLike(word) && !NO_REGULAR_ED.has(word)) {
@@ -186,6 +271,25 @@ function inflectedForms(word) {
   // -ness nouns: curated bases only.
   if (Y_ADJECTIVES.has(word)) forms.add(stemY + "ness");
   else if (NESS_OK.has(word)) forms.add(word + "ness");
+
+  // -ful / -less adjectives (and their -ly adverbs): curated stems.
+  if (FUL_OK.has(word)) {
+    const f = fulForm(word);
+    forms.add(f);
+    forms.add(f + "ly");
+  }
+  if (LESS_OK.has(word)) {
+    const f = lessForm(word);
+    forms.add(f);
+    forms.add(f + "ly");
+  }
+
+  // -ment nouns: curated verb stems (plural too, except equipment).
+  if (MENT_OK.has(word)) {
+    const f = mentForm(word);
+    forms.add(f);
+    if (f !== "equipment") forms.add(f + "s");
+  }
 
   return forms;
 }

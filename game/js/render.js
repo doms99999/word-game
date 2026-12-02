@@ -76,7 +76,8 @@ export function renderForged(forged) {
   }
 }
 
-// Forges left as hammer pips, spent ones dimmed.
+// Forges left as hammer pips, spent ones dimmed, plus a numeric count
+// that survives small thumbnails.
 export function renderForgesLeft(forgesLeft, forgesTotal) {
   const holder = $("forges-left");
   holder.innerHTML = "";
@@ -86,6 +87,10 @@ export function renderForgesLeft(forgesLeft, forgesTotal) {
     pip.textContent = "🔨";
     holder.appendChild(pip);
   }
+  const count = document.createElement("span");
+  count.className = "forges-count";
+  count.textContent = `${forgesLeft} / ${forgesTotal}`;
+  holder.appendChild(count);
 }
 
 // The streak multiplier and its note.
@@ -141,10 +146,16 @@ export function renderRack(rack, usedIds, onPick, { dealIn = false } = {}) {
 }
 
 // The word being built, as tiles the player can click to remove.
+// Tiles shrink to fit the column as the word grows, so an epic forge
+// always sits on one row at any window width.
 export function renderWord(wordTiles, validityState, onRemove) {
   const area = $("word-area");
   const holder = $("word-tiles");
   holder.innerHTML = "";
+  const len = wordTiles.length;
+  const available = area.clientWidth || 660;
+  const size = len === 0 ? 84 : Math.max(40, Math.min(84, Math.floor((available - (len - 1) * 8) / len)));
+  holder.style.setProperty("--wt-size", `${size}px`);
   area.classList.toggle("valid", validityState === "valid");
   area.classList.toggle("invalid", validityState === "invalid");
   $("word-empty").classList.toggle("hidden", wordTiles.length > 0);

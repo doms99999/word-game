@@ -108,13 +108,17 @@ function judgeWord() {
   }
   const priced = scoreWord(word, game.roundState.streak);
   const label = forgeLabel(word, game.roundState.streak);
-  const parts = [`${priced.base} × ${priced.byLength}`];
-  if (priced.byStreak > 1) parts.push(`× ${priced.byStreak.toFixed(1)} streak`);
-  if (priced.jackpot) parts.push(`+${priced.jackpot} jackpot`);
-  if (priced.epic) parts.push(`+${priced.epic} epic`);
+  // Compact breakdown: the label names the celebration, the HUD and
+  // scoring panel explain the parts — bare numbers keep the line short.
+  const parts = [`${priced.base}×${priced.byLength}`];
+  if (priced.byStreak > 1) parts.push(`×${priced.byStreak.toFixed(1)}`);
+  if (priced.jackpot) parts.push(`+${priced.jackpot}`);
+  if (priced.epic) parts.push(`+${priced.epic}`);
+  // Long words drop the breakdown so the line never wraps mid-celebration.
+  const detail = word.length <= 8 ? `  (${parts.join(" ")})` : "";
   return {
     state: "good",
-    text: `✓ ${word.toUpperCase()} — +${priced.total}  (${parts.join(" ")})${label ? `  ·  ${label}` : ""}`,
+    text: `✓ ${word.toUpperCase()} — +${priced.total}${detail}${label ? `  ·  ${label}` : ""}`,
     canForge: true,
     priced,
   };
@@ -123,7 +127,7 @@ function judgeWord() {
 // Paint the whole game screen from state.
 function paintGame({ dealIn = false } = {}) {
   const rs = game.roundState;
-  renderTopBar({ round: rs.round, totalScore: game.totalScore, bestScore: game.best.score });
+  renderTopBar({ round: rs.round, totalScore: game.totalScore, bestScore: Math.max(game.best.score, game.totalScore) });
   renderTarget(rs);
   renderBanned(rs.banned);
   renderForged(rs.forged);
@@ -226,10 +230,8 @@ function forgeWord() {
   if (game.ceremonyOpen) return;
   const judged = judgeWord();
   if (!judged.canForge) {
-    if (currentWord().length >= MIN_WORD_LENGTH) {
-      playBannedSound();
-      showToast(`✗ ${currentWord().toUpperCase()} is not a word`);
-    }
+    // The validity line already says why; just buzz.
+    if (currentWord().length >= MIN_WORD_LENGTH) playBannedSound();
     return;
   }
   const word = currentWord();
@@ -359,6 +361,10 @@ function wireControls() {
     onClear: clearWord,
     onShuffle: shuffleRack,
     isPlaying: () => game.screen === "game" && !game.ceremonyOpen,
+  });
+  // Word tiles size themselves to the column; repaint when it changes.
+  window.addEventListener("resize", () => {
+    if (game.screen === "game") paintGame();
   });
 }
 

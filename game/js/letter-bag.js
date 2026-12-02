@@ -57,10 +57,24 @@ function countVowels(rack) {
 }
 
 // Repair a rack until it is playable: enough vowels, and at least one
-// word the dictionary accepts. Swaps random tiles for fresh draws.
+// word the dictionary accepts. Swaps random tiles for fresh draws; if
+// deep bans make random swaps fail, seeds the rack with a known word
+// that survives the bans, so a round truly never dead-ends.
+const SEED_WORDS = [
+  "gym", "myth", "crypt", "rhythm", "hymn", "sync", "dry", "fly", "cry", "sky",
+  "try", "fry", "pry", "shy", "sly", "spy", "sty", "thy", "wry", "fox", "box",
+  "jug", "mud", "cub", "dug", "hug", "bug", "rug", "tug", "zip", "zap", "yak",
+  "yup", "yum", "won", "cow", "how", "now", "owl", "bow", "row", "wow", "joy",
+  "toy", "boy", "coy", "soy", "pup", "mom", "pop", "dad", "gag", "gig", "bob",
+  "bib", "bud", "dub", "dud", "fob", "gob", "hob", "job", "lob", "mob", "nob",
+  "rob", "sob", "cob", "pod", "nod", "rod", "sod", "god", "cod", "fog", "dog",
+  "hog", "jog", "log", "bog", "cog", "tog", "mop", "top", "hop", "cop",
+  "sop", "bop", "fop", "lop",
+];
+
 export function repairRack(rack, random, banned) {
   const repaired = [...rack];
-  for (let attempt = 0; attempt < 60; attempt++) {
+  for (let attempt = 0; attempt < 200; attempt++) {
     const vowelsOk = countVowels(repaired) >= 3 || VOWELS.every((v) => banned.has(v));
     const playable = findForgeableWords(repaired.join(""), 1).length > 0;
     if (vowelsOk && playable) return repaired;
@@ -73,6 +87,11 @@ export function repairRack(rack, random, banned) {
     } else {
       repaired[swapIndex] = drawLetter(random, banned);
     }
+  }
+  // Last resort: plant a seed word the bans cannot touch.
+  const seed = SEED_WORDS.find((w) => [...w].every((ch) => !banned.has(ch)));
+  if (seed) {
+    for (let i = 0; i < seed.length; i++) repaired[i] = seed[i];
   }
   return repaired;
 }

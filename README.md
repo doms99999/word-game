@@ -32,7 +32,7 @@ Click tiles or type letters · **Enter** forge · **Backspace** undo ·
 Plain HTML, CSS and ES modules — no build step, no network, no assets
 to load. The source splits by job:
 
-- `game/js/words-data.js` — the base dictionary (5,500+ common words)
+- `game/js/words-data.js` — the base dictionary (5,900+ common words)
 - `game/js/dictionary.js` — inflection expansion, validation, rack solver
 - `game/js/letter-bag.js` — tile values, weighted draws, playable racks
 - `game/js/rounds.js` — the ban order, targets, ceremony taunts
@@ -46,14 +46,15 @@ to load. The source splits by job:
 
 Every rack is repaired before it is dealt — at least three vowels and
 at least one forgeable word — so a round never dead-ends on a bad draw.
-The dictionary expands its 5,500+ base words with regular inflections
-(-s, -ed, -ing, -er, -est, -ly, -ness, plus irregulars like *children*
-and *went*) into 19,000+ playable forms, with verb forms gated so it
-never blesses a "karmaed" or a "moneyly". The screenshots show the
-game as played: round 4 mid-forge (S, A and E banned, a 9-letter
-INTRUDING priced at +215 with the epic bonus), the how-to-play screen,
-the round-5 ban ceremony (T falls), and a Daily Ban game over with its
-shareable result grid.
+The dictionary expands its 5,900+ base words with regular inflections
+(-s, -ed, -ing, -er, -est, -ly, -ness, -ful, -less, -ment, plus
+irregulars like *children* and *went*) into 21,000+ playable forms,
+with verb forms and plurals gated so it never blesses a "karmaed", a
+"moneyly" or a "finites" — and never rejects an "and", a "morning" or
+a "beautiful". The screenshots show the game as played: round 4
+mid-forge (S, A and E banned, an 8-letter MIDNIGHT priced at +275 with
+the epic bonus), the how-to-play screen, the round-5 ban ceremony (T
+falls), and a Daily Ban game over with its shareable result grid.
 
 ## Hand in
 

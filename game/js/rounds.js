@@ -28,11 +28,11 @@ export function nextBannedLetter(round) {
   return round - 1 < BAN_ORDER.length ? BAN_ORDER[round - 1] : null;
 }
 
-// Score needed to clear a round: 110 to open, +35 every round after.
+// Score needed to clear a round: 110 to open, +30 every round after.
 // Tuned by simulation: a strong solver clears 6-7 rounds, a good human
 // run reaches round 5-6, and round 1 takes about three solid forges.
 export function roundTarget(round) {
-  return 110 + (round - 1) * 35;
+  return 110 + (round - 1) * 30;
 }
 
 // A one-line taunt for the ban ceremony, per letter. The ceremony is the

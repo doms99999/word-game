@@ -447,4 +447,69 @@ export const BASE_WORDS =
   // ban-survivor words (vowel-light, useful in late rounds)
   "gym myth crypt rhythm pygmy gypsy lynx cyst glyph lymph nymph hymn sync dry fly cry sky " +
   "try fry pry shy sly spy sty thy wry by my " +
+  // top-frequency words a player tries first
+  "and for are not all any her get has him his how man see its she too have come ban say way " +
+  "may day new old big out now use two six ten who did let put end run far set try ask men " +
+  // three-letter completions (common words only)
+  "and for are not all any her get has him his how man see its she too ban say way may day " +
+  "new old big out now use two six ten who did let put end run far set try ask men own few " +
+  "boy cat dog pig cow hen fox bee ant elk emu yak rat bat eel owl cub doe ewe hog sow ram " +
+  "kid pup sun sky sea ice ash oak elm fir yew dew fog mud egg ham jam pie pea nut oat fig " +
+  "yam cod arm leg ear eye toe rib hip jaw lip gum bed cup pot pan box bag hat cap top toy " +
+  "key map sit eat add act aim beg bet bid buy cry cut dig die fix fly fry hit hug jog jot " +
+  "lay lie log mix nod pay peg pen pet pin pit pop pry pun rap rat rid rig rim rip rob rot " +
+  "row rub rue sag sap sat saw sew shy sip ski sob sod sop sow spy sty sue sum sup tab tag " +
+  "tap tar tax tie tin tip toe tog ton tot tow tub tug van vat vex via vow wad wag wan war " +
+  "was wax web wed wee wet win wit woe wok won woo wow wry yap yaw yea yep yes yet yew yip " +
+  "yon you yup zap zip zoo " +
+  // more common three-letter words
+  "ace act age ago aid aim air ale amp ape apt arc ark art ask ate awe axe aye bad bar bay " +
+  "bee beg bel bet bib bid bin bit boa bob bog boo bow bra bud bug bum bun bus but bye cab " +
+  "can cap car cog con cop coy cue dab dad dam den did die dim din dip doc don dot dry dub " +
+  "dud due dug dun duo dye ebb eel ego elf end eon era err eve eye fab fad fan far fat fax " +
+  "fed fee few fib fig fin fit flu foe fun fur gag gal gap gas gem gig gin god got gum gun " +
+  "gut guy gym had hay hew hex hey hid hop hot hub hue hum hut icy ill imp ink inn ion ire " +
+  "ivy jab jag jar jaw jay jet jig job jot joy jug jut keg ken kin kip kit lab lad lag lam " +
+  "lap law lay lea led let lid lip lit lob log loo lop lot low lug lye mad mag map mar mat " +
+  "maw met mew mid mil min mob mod mog mol mom mon moo mop mot mow mug mum mut nab nag nam " +
+  "nap nay neb nee neg net nib nil nim nip nit nix nob nod nog nom non nor now nub nun nut " +
+  "oak oar oat odd ode off oft ohm oil old one opt orb ore our owe owl own pad pal pam pan " +
+  "pap par pat paw pay pea pec ped pee pep per pet pew pic pie pig pip pis pit ply pod pol " +
+  "pom poo pop por pos pot pow pro psi pub pud pug pul pun pup pur pus put qua rad rag ram " +
+  "ran rap rat raw ray reb rec red ree ref reg rei rem ren rep res ret rev rex rho ria rib " +
+  "rid rif rig rim rin rio rip ris rit roc rod roe rog rok rol rom ron roo rut rye sab sac " +
+  "sad sae sag sal sam san sap sar sas sat saw sax say sea sec seg sei sel sen ser set sex " +
+  "sha she sib sic sid sie sig sil sim sin sip sir sis sit six ska sky sly " +
+  // common longer words players reach for
+  "have come morning evening beautiful important different available community education " +
+  "development government information knowledge something everything anything nothing someone " +
+  "everyone anyone nobody somebody everybody anybody somewhere everywhere anywhere nowhere " +
+  "somehow anyhow anyway always already almost also although altogether another because " +
+  "business company country family father friend general however however however " +
+  // stems for -ful / -less / -ment derivation (also forgeable alone)
+  "care hope help use wonder power cheer delight dread fear grace grate harm hate joy mercy " +
+  "pain peace play plenty rest shame skill sorrow success taste thank thought truth wake waste " +
+  "watch will wish youth zest beauty duty pity fancy bounty home end life list match name peer " +
+  "price sleep speech spot stain tire value voice weight wire worth art breath cease change " +
+  "color count daunt defense doubt effort emotion expression fathom fault feature form friend " +
+  "fruit god ground guilt hair heart heed humor law limit love luck meaning measure mind " +
+  "motion need noise number odor passion point profit purpose regard remorse sense shape sound " +
+  "sun tooth wit word develop govern move agree argue arrange assess assign attach attain commit " +
+  "depart deploy employ encourage engage enhance enjoy entertain equip establish excite fulfill " +
+  "improve invest involve judge manage measure pay place punish replace require retire settle " +
+  "ship state treat bewilder better achieve acknowledge advertise advise amend announce appoint " +
+  "astonish base commence confine displace embarrass embezzle encase endorse enforce engulf " +
+  "enlarge enlighten enlist enrich entangle enthrone entice entitle entomb entrap entrust " +
+  "estrange banish nourish accomplish " +
+  // common adjectives and nouns whose plurals players forge
+  "relative positive negative native alternative collective conservative cooperative narrative " +
+  "operative primitive representative national medical musical chemical horizontal diagonal criminal " +
+  "cardinal ordinal internal external absolute offensive defensive deliberate appropriate passive " +
+  "active creative intensive objective possessive preventive progressive restorative general special " +
+  "local final total moral royal equal ideal real annual casual visual manual social formal " +
+  "practical physical vertical original terminal modern natural normal complete private separate " +
+  "moderate intimate diagnosis analysis parenthesis synthesis hypothesis oasis ellipsis axis " +
+  "appendix curriculum memorandum referendum aquarium millennium symposium stadium focus cactus " +
+  "syllabus medium person index basis emphasis prognosis synopsis metamorphosis neurosis psychosis " +
+  "sclerosis tuberculosis paralysis catalysis dialysis electrolysis hydrolysis photosynthesis " +
   "";
