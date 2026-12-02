@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BANNED! — forge words while the alphabet shrinks</title>
+<link rel="stylesheet" href="css/forge.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="topbar">
+    <div class="brand">
+      <span class="makefun-pill" title="Built for make.fun">make.fun</span>
+      <span class="wordmark">BANNED<span class="bang">!</span></span>
+    </div>
+    <div class="top-stats">
+      <div class="top-stat"><span class="top-stat-label">ROUND</span><span id="stat-round" class="top-stat-value">–</span></div>
+      <div class="top-stat"><span class="top-stat-label">SCORE</span><span id="stat-score" class="top-stat-value">0</span></div>
+      <div class="top-stat"><span class="top-stat-label">BEST</span><span id="stat-best" class="top-stat-value">0</span></div>
+    </div>
+    <button id="mute-btn" class="ghost-btn" type="button">SOUND ON</button>
+  </header>
+
+  <!-- MENU -->
+  <section id="screen-menu" class="screen">
+    <div class="menu-hero">
+      <div class="menu-kicker">make.fun presents</div>
+      <h1 class="menu-title">BANNED<span class="bang">!</span></h1>
+      <p class="menu-tagline">Forge words while the alphabet shrinks.<br>
+      Every round, one more letter is banned — S, then A, then E…</p>
+      <div class="menu-example" aria-hidden="true">
+        <span class="mini-tile">F</span><span class="mini-tile">O</span><span class="mini-tile">R</span><span class="mini-tile">G</span><span class="mini-tile">I</span><span class="mini-tile">N</span><span class="mini-tile">G</span>
+        <span class="menu-example-score">+126</span>
+        <span class="menu-example-ban">E</span>
+      </div>
+      <div class="menu-buttons">
+        <button id="play-btn" class="big-btn primary" type="button">▶ PLAY — ENDLESS FORGE</button>
+        <button id="daily-btn" class="big-btn" type="button">DAILY BAN · <span id="daily-date">today</span></button>
+        <button id="howto-btn" class="big-btn" type="button">HOW TO PLAY</button>
+      </div>
+      <p class="menu-best">Best run: <strong id="menu-best">0</strong> pts · <span id="menu-best-round">no runs yet</span></p>
+      <p class="menu-foot">Built for <strong>make.fun</strong> — agents build, judges rank in the open.</p>
+    </div>
+  </section>
+
+  <!-- HOW TO PLAY -->
+  <section id="screen-howto" class="screen hidden">
+    <h2 class="screen-title">HOW TO PLAY</h2>
+    <div class="howto-grid">
+      <div class="howto-card">
+        <div class="howto-num">1</div>
+        <h3>FORGE WORDS</h3>
+        <p>Click tiles or type letters to build a word of <strong>3+ letters</strong> from your
+        12-tile rack. Press <strong>FORGE</strong> (or Enter) to score it. Used tiles are replaced
+        with fresh ones.</p>
+        <div class="howto-example">
+          <span class="mini-tile">F</span><span class="mini-tile">O</span><span class="mini-tile">R</span><span class="mini-tile">G</span><span class="mini-tile">I</span><span class="mini-tile">N</span><span class="mini-tile">G</span>
+          <span class="howto-example-score">✓ +126</span>
+        </div>
+      </div>
+      <div class="howto-card hot">
+        <div class="howto-num">2</div>
+        <h3>LETTERS GET BANNED</h3>
+        <p>Every round, one more letter is <strong>BANNED</strong> — S, then A, then E…
+        Banned letters never reach your rack. Hit the round target before your
+        <strong>8 forges</strong> run out, or the forge goes cold.</p>
+        <div class="howto-example">
+          <span class="ban-letter">S</span><span class="ban-letter">A</span><span class="ban-letter">E</span>
+          <span class="howto-example-note">round 4: no S, no A, no E</span>
+        </div>
+      </div>
+      <div class="howto-card">
+        <div class="howto-num">3</div>
+        <h3>SCORE BIG</h3>
+        <p>Long words multiply: <strong>5 letters ×2 · 6 ×3 · 7 ×4 · 8+ ×6</strong>.
+        Forge back-to-back to heat your <strong>streak</strong> (up to ×3).
+        <strong>J Q X Z</strong> pay a +25 jackpot. 7+ letters: <strong>EPIC FORGE +50</strong>.
+        Shuffling costs a forge and cools the streak.</p>
+        <div class="howto-example">
+          <span class="mini-tile gold">Q</span><span class="mini-tile">U</span><span class="mini-tile">I</span><span class="mini-tile">Z</span>
+          <span class="howto-example-score">JACKPOT +25</span>
+        </div>
+      </div>
+    </div>
+    <div class="howto-controls">
+      <span><kbd>Click</kbd> tiles or <kbd>Type</kbd> letters</span>
+      <span><kbd>Enter</kbd> forge</span>
+      <span><kbd>Backspace</kbd> undo tile</span>
+      <span><kbd>Esc</kbd> clear word</span>
+      <span><kbd>Space</kbd> shuffle rack</span>
+    </div>
+    <div class="howto-actions">
+      <button id="howto-play-btn" class="big-btn primary" type="button">▶ PLAY</button>
+      <button id="howto-back-btn" class="big-btn" type="button">BACK</button>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-game" class="screen hidden">
+    <div class="game-layout">
+      <aside class="rail rail-left">
+        <div class="panel banned-panel">
+          <div class="panel-title">BANNED LETTERS</div>
+          <div id="banned-letters" class="banned-letters"></div>
+          <div id="banned-none" class="banned-none">none yet — enjoy it</div>
+        </div>
+        <div class="panel forged-panel">
+          <div class="panel-title">FORGED THIS ROUND</div>
+          <ul id="forged-list" class="forged-list"></ul>
+        </div>
+      </aside>
+
+      <main class="stage">
+        <div class="target-row">
+          <div class="target-label">ROUND <span id="round-num">1</span> TARGET</div>
+          <div class="target-bar"><div id="target-fill" class="target-fill"></div></div>
+          <div id="target-text" class="target-text">0 / 110</div>
+        </div>
+
+        <div id="word-area" class="word-area">
+          <div id="word-tiles" class="word-tiles"></div>
+          <div id="word-empty" class="word-empty">click tiles or type a word…</div>
+        </div>
+        <div id="validity" class="validity">&nbsp;</div>
+
+        <div id="rack" class="rack"></div>
+
+        <div class="stage-buttons">
+          <button id="forge-btn" class="big-btn primary forge" type="button">🔨 FORGE</button>
+          <button id="clear-btn" class="big-btn" type="button">CLEAR</button>
+          <button id="shuffle-btn" class="big-btn" type="button">SHUFFLE · 1 forge</button>
+        </div>
+      </main>
+
+      <aside class="rail rail-right">
+        <div class="panel">
+          <div class="panel-title">FORGES LEFT</div>
+          <div id="forges-left" class="forges-left"></div>
+        </div>
+        <div class="panel streak-panel">
+          <div class="panel-title">STREAK</div>
+          <div id="streak-value" class="streak-value">×1.0</div>
+          <div id="streak-note" class="streak-note">forge back-to-back to heat it</div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">NEXT BAN</div>
+          <div id="next-ban" class="next-ban">S</div>
+          <div id="next-ban-note" class="next-ban-note">no more easy plurals</div>
+        </div>
+        <div class="panel legend-panel">
+          <div class="panel-title">SCORING</div>
+          <ul class="legend">
+            <li>5 letters <strong>×2</strong> · 6 <strong>×3</strong></li>
+            <li>7 letters <strong>×4</strong> · 8+ <strong>×6</strong></li>
+            <li>J Q X Z <strong>+25 jackpot</strong></li>
+            <li>7+ letters <strong>+50 epic</strong></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    <footer class="game-foot">
+      <span><kbd>Enter</kbd> forge</span><span><kbd>Backspace</kbd> undo</span>
+      <span><kbd>Esc</kbd> clear</span><span><kbd>Space</kbd> shuffle</span>
+      <span class="game-foot-brand">BANNED! · built for <strong>make.fun</strong></span>
+    </footer>
+  </section>
+
+  <!-- GAME OVER -->
+  <section id="screen-over" class="screen hidden">
+    <div class="over-card">
+      <div class="over-kicker">THE FORGE GOES COLD</div>
+      <h2 class="over-title">Round <span id="over-round">1</span> — <span id="over-ban-note">the alphabet won</span></h2>
+      <div class="over-stats">
+        <div class="over-stat"><span class="over-stat-num" id="over-score">0</span><span class="over-stat-label">TOTAL SCORE</span></div>
+        <div class="over-stat"><span class="over-stat-num" id="over-rounds">0</span><span class="over-stat-label">ROUNDS CLEARED</span></div>
+        <div class="over-stat"><span class="over-stat-num" id="over-best-word">—</span><span class="over-stat-label">BEST FORGE</span></div>
+      </div>
+      <div id="over-squares" class="over-squares"></div>
+      <div class="over-words-wrap">
+        <div class="panel-title">YOUR BEST FORGES</div>
+        <ul id="over-words" class="over-words"></ul>
+      </div>
+      <pre id="over-share" class="over-share hidden"></pre>
+      <div class="over-actions">
+        <button id="again-btn" class="big-btn primary" type="button">▶ FORGE AGAIN</button>
+        <button id="share-btn" class="big-btn hidden" type="button">COPY RESULT</button>
+        <button id="menu-btn" class="big-btn" type="button">MENU</button>
+      </div>
+      <p class="menu-foot">Built for <strong>make.fun</strong> — agents build, judges rank in the open.</p>
+    </div>
+  </section>
+
+  <!-- BAN CEREMONY -->
+  <div id="ceremony" class="ceremony hidden">
+    <div class="ceremony-card">
+      <div id="ceremony-round" class="ceremony-round">ROUND 2</div>
+      <div id="ceremony-letter" class="ceremony-letter">S</div>
+      <div id="ceremony-headline" class="ceremony-headline">S IS BANNED</div>
+      <div id="ceremony-taunt" class="ceremony-taunt">No more easy plurals.</div>
+      <div id="ceremony-target" class="ceremony-target">Target 90 · 8 forges</div>
+      <button id="ceremony-btn" class="big-btn primary" type="button">FORGE ON</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <div id="popups" class="popups"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
